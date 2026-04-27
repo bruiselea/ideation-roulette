@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(open http://localhost:5173)",
+      "Bash(npm i:*)",
+      "Bash(vercel)",
+      "Bash(vercel --name ideation-roulette)",
+      "Bash(vercel --prod)"
+    ]
+  }
+}
