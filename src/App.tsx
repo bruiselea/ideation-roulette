@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { nouns, verbs } from './words'
+import { nouns, verbs, nounHints, verbHints } from './words'
 import './App.css'
 
 function pickRandom<T>(arr: T[]): T {
@@ -42,11 +42,30 @@ function Slot({ words, finalWord, isSpinning, delay = 0 }: SlotProps) {
   )
 }
 
+interface HintTagsProps {
+  word: string
+  hints: Record<string, string[]>
+  visible: boolean
+}
+
+function HintTags({ word, hints, visible }: HintTagsProps) {
+  const tags = hints[word]
+  if (!tags || tags.length === 0) return <div className="hint-tags empty" />
+  return (
+    <div className={`hint-tags ${visible ? 'visible' : ''}`}>
+      {tags.map(tag => (
+        <span key={tag} className="hint-tag">{tag}</span>
+      ))}
+    </div>
+  )
+}
+
 export default function App() {
   const [noun, setNoun] = useState('？？？')
   const [verb, setVerb] = useState('？？？')
   const [isSpinning, setIsSpinning] = useState(false)
   const [hasSpun, setHasSpun] = useState(false)
+  const [hintsVisible, setHintsVisible] = useState(false)
   const isSpinningRef = useRef(false)
 
   const spin = useCallback(() => {
@@ -55,12 +74,16 @@ export default function App() {
     setVerb(pickRandom(verbs))
     setIsSpinning(true)
     setHasSpun(true)
+    setHintsVisible(false)
     isSpinningRef.current = true
     setTimeout(() => {
       setIsSpinning(false)
       isSpinningRef.current = false
+      setTimeout(() => setHintsVisible(true), 200)
     }, 2000)
   }, [])
+
+  const showHints = hasSpun && !isSpinning
 
   return (
     <div className="app">
@@ -68,16 +91,22 @@ export default function App() {
       <p className="subtitle">2つの言葉を組み合わせてアイデアを発想しよう</p>
 
       <div className="roulette-area">
-        <Slot words={nouns} finalWord={noun} isSpinning={isSpinning} delay={0} />
+        <div className="slot-column">
+          <Slot words={nouns} finalWord={noun} isSpinning={isSpinning} delay={0} />
+          <HintTags word={noun} hints={nounHints} visible={hintsVisible} />
+        </div>
         <span className="particle">を</span>
-        <Slot words={verbs} finalWord={verb} isSpinning={isSpinning} delay={2} />
+        <div className="slot-column">
+          <Slot words={verbs} finalWord={verb} isSpinning={isSpinning} delay={2} />
+          <HintTags word={verb} hints={verbHints} visible={hintsVisible} />
+        </div>
       </div>
 
       <button className="spin-button" onClick={spin} disabled={isSpinning}>
         {isSpinning ? '回転中...' : hasSpun ? 'もう一回！' : 'ガチャ！'}
       </button>
 
-      <div className={`result-hint ${hasSpun && !isSpinning ? 'visible' : ''}`}>
+      <div className={`result-hint ${showHints ? 'visible' : ''}`}>
         <p>「<strong>{noun}を{verb}</strong>」サービスやプロダクトを考えてみよう！</p>
       </div>
     </div>

@@ -10,7 +10,8 @@
       "Bash(npm i:*)",
       "Bash(vercel)",
       "Bash(vercel --name ideation-roulette)",
-      "Bash(vercel --prod)"
+      "Bash(vercel --prod)",
+      "Bash(gh repo *)"
     ]
   }
 }
