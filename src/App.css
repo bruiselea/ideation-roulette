@@ -101,6 +101,9 @@
   font-size: 1.4rem;
   font-weight: 700;
   color: #a7a9be;
+  align-self: flex-start;
+  height: 80px;
+  line-height: 80px;
 }
 
 .spin-button {
