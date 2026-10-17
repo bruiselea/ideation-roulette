@@ -1,4 +1,5 @@
 .app {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,6 +10,7 @@
 }
 
 .title {
+  text-align: center;
   font-size: 2rem;
   font-weight: 900;
   background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff);
@@ -28,11 +30,16 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
+  width: 100%;
+  max-width: 660px;
 }
 
 .slot-column {
+  flex: 1;
+  min-width: 0;
+  max-width: 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,7 +51,7 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   justify-content: center;
-  max-width: 200px;
+  max-width: 100%;
   min-height: 2rem;
   opacity: 0;
   transform: translateY(-4px);
@@ -67,7 +74,8 @@
   padding: 0.2rem 0.65rem;
   font-size: 0.78rem;
   color: #8888bb;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .slot {
@@ -75,7 +83,10 @@
   border: 2px solid #4d96ff;
   border-radius: 16px;
   padding: 1rem 1.5rem;
-  min-width: 160px;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
   min-height: 80px;
   display: flex;
   align-items: center;
@@ -241,6 +252,7 @@
 }
 
 .result-hint {
+  min-height: 5.2rem;
   margin-top: 0.5rem;
   background: #1a1a2e;
   border: 1px solid #2d2d44;
@@ -262,4 +274,47 @@
 
 .result-hint strong {
   color: #fffffe;
+}
+
+.language-switch {
+  display: flex;
+  gap: 0.25rem;
+  border: 1px solid #2d2d55;
+  border-radius: 999px;
+  padding: 0.25rem;
+}
+
+.language-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  background: transparent;
+  color: #a7a9be;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.language-switch button[aria-pressed="true"] {
+  background: #2d2d55;
+  color: #fffffe;
+}
+
+.language-switch button:disabled { cursor: wait; opacity: 0.6; }
+button:focus-visible { outline: 3px solid #ffd93d; outline-offset: 5px; }
+
+#root { width: 100%; }
+
+@media (max-width: 480px) {
+  .app { padding: 1.5rem 1rem; gap: 1.5rem; }
+  .title { font-size: 1.65rem; }
+  .roulette-area { gap: 0.5rem; }
+  .slot { padding: 0.75rem 0.5rem; font-size: 1.1rem; min-height: 110px; }
+  .particle { height: 110px; line-height: 110px; }
+  .hint-tag { padding: 0.2rem 0.45rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot.spinning { animation: none; }
+  .hint-tags, .result-hint { transition: none; }
 }
